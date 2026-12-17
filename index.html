@@ -222,7 +222,32 @@
   .careernums { display: grid; gap: 8px; }
   .careernums a.btn { justify-content: space-between; text-align: left; padding: 10px 14px; font-size: .9rem; }
   .careernums span { font-family: var(--font-mono); font-weight: 500; }
-
+  .recursos { padding-block: 48px 16px; }
+  .rec-banner { background: #0B1F4B; color: #fff; border: 2px solid var(--edge); border-radius: 10px; padding: 28px 24px; text-align: center; display: grid; gap: 10px; justify-items: center; box-shadow: 8px 8px 0 var(--edge); }
+  .rec-banner .label { color: var(--gold); }
+  .rec-banner h2 { color: #fff; }
+  .rec-banner .rec-sub { color: var(--lime); font-weight: 600; font-size: 1.1rem; }
+  .rec-banner p { color: #DCE5FA; max-width: 56ch; }
+  .rec-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 28px; }
+  .rec-card { display: grid; gap: 8px; justify-items: center; text-align: center; align-content: start; padding: 22px 14px 18px; background: var(--surface); color: var(--ink); text-decoration: none; border: 2px solid var(--edge); border-top: 6px solid var(--ac, var(--cta)); border-radius: 10px; box-shadow: 5px 5px 0 var(--edge); transition: transform .08s, box-shadow .08s; min-width: 0; }
+  .rec-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--edge); }
+  .rec-card:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--edge); }
+  .rec-card:nth-child(1) { --ac: var(--gold); }
+  .rec-card:nth-child(2) { --ac: var(--lime); }
+  .rec-card:nth-child(3) { --ac: #8FB1FF; }
+  .rec-card:nth-child(4) { --ac: var(--cta); }
+  .rec-ico { width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: var(--ac, var(--cta)); color: #0B1F4B; border: 2px solid var(--edge); }
+  .rec-ico svg { width: 34px; height: 34px; }
+  .rec-card h3 { font-size: 1.1rem; }
+  .rec-card p { color: var(--muted); font-size: .9rem; }
+  .rec-go { margin-top: 4px; font-weight: 600; font-size: .85rem; padding: 4px 14px; border-radius: 99px; background: var(--lime); color: #0B1F4B; border: 2px solid var(--edge); }
+  .rec-foot { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 18px; text-align: center; color: var(--muted); }
+  .rec-foot strong { color: var(--ink); font-family: var(--font-display); font-size: 1.1rem; }
+  @media (max-width: 860px) { .rec-grid { grid-template-columns: repeat(2, 1fr); } .rec-banner { box-shadow: 5px 5px 0 var(--edge); } }
+  @media (max-width: 420px) { .rec-card { padding: 18px 10px 14px; } .rec-card h3 { font-size: 1rem; } }
+.nav a.nav-hot { background: var(--lime); color: #0B1F4B; padding: 4px 12px; border-radius: 99px; font-weight: 600; }
+.nav a.nav-hot:hover { color: #0B1F4B; filter: brightness(.95); }
+  
   footer { padding-block: 40px 100px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
   footer .wrap { display: grid; gap: 8px; }
   footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
@@ -241,6 +266,7 @@
       <span class="brand-name" id="brandName"></span>
     </a>
     <nav class="nav" aria-label="Secciones">
+       <a class="nav-hot" href="#recursos">Recursos digitales</a>
       <a href="#porque">Por qué estudiar aquí</a>
       <a href="#carreras">Carreras</a>
       <a href="#inscripcion">Inscripción</a>
@@ -267,6 +293,7 @@
         <div class="hero-cta">
           <a class="btn btn-pre btn-big js-pre" href="#contacto" target="_blank" rel="noopener" id="ctaMain"></a>
           <a class="btn btn-ghost" href="#carreras">Ver las 3 carreras</a>
+          <a class="btn btn-ghost" href="#recursos">Recursos digitales</a>
         </div>
       </div>
       <aside class="countdown-card" aria-label="Cuenta regresiva de inscripciones">
@@ -285,7 +312,22 @@
       </aside>
     </div>
   </div>
-
+  <section id="recursos" class="recursos" aria-labelledby="rec-h">
+    <div class="wrap">
+      <div class="rec-banner">
+        <span class="label">Para estudiantes nuevos</span>
+        <h2 id="rec-h">Recursos digitales del ITASM</h2>
+        <span class="rec-sub">¡Explora, conoce y descubre tu futuro profesional!</span>
+        <p>Todo lo que necesitas para conocer nuestra institución y sus carreras.</p>
+      </div>
+      <div class="rec-grid" id="recGrid"></div>
+      <div class="rec-foot">
+        <strong>¡Tu futuro profesional comienza aquí!</strong>
+        <a class="btn btn-ghost" id="recWeb" href="#recursos" target="_blank" rel="noopener">Ver más recursos</a>
+      </div>
+    </div>
+  </section>
+  
   <section id="porque" class="alt" aria-labelledby="why-h">
     <div class="wrap">
       <div class="sec-head">
@@ -738,4 +780,28 @@ if (tick() !== false) { const timer = setInterval(() => { if (tick() === false) 
 </script>
 
 </body>
+  <script>
+(function () {
+  var C = CONFIG;
+  var svg = function (p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; };
+  var ic = {
+    book: svg('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'),
+    images: svg('<path d="M18 22H4a2 2 0 0 1-2-2V6"/><path d="m22 13-1.3-1.3a2.4 2.4 0 0 0-3.4 0L11 18"/><circle cx="12" cy="8" r="2"/><rect width="16" height="16" x="6" y="2" rx="2"/>'),
+    cap: svg('<path d="M21.4 10.9a1 1 0 0 0 0-1.8L12.8 5.2a2 2 0 0 0-1.6 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>'),
+    list: svg('<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>')
+  };
+  var items = [
+    { t: "Biblioteca Digital", d: "Documentos y materiales académicos.", b: "Consultar", i: "book", u: C.biblioteca, ext: 1 },
+    { t: "Afiches y Propaganda", d: "Conoce nuestras carreras y actividades.", b: "Explorar", i: "images", u: C.biblioteca, ext: 1 },
+    { t: "Oferta Académica", d: "Conoce nuestras carreras técnicas.", b: "Descubrir", i: "cap", u: "#carreras" },
+    { t: "Inscripciones " + C.gestion, d: "Información para nuevos estudiantes.", b: "Informarse", i: "list", u: "#inscripcion" }
+  ];
+  document.getElementById("recGrid").innerHTML = items.map(function (x) {
+    return '<a class="rec-card" href="' + x.u + '"' + (x.ext ? ' target="_blank" rel="noopener"' : '') + '>' +
+      '<span class="rec-ico">' + ic[x.i] + '</span><h3>' + x.t + '</h3><p>' + x.d + '</p><span class="rec-go">' + x.b + '</span></a>';
+  }).join("");
+  document.getElementById("recWeb").href = C.web;
+})();
+</script>
+
 </html>
